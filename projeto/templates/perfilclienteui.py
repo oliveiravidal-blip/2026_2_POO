@@ -14,3 +14,5 @@ class PerfilClienteUI:
             id = op.get_id()
             Service.cliente_atualizar(id, nome, email, fone, senha)
             st.success("Cliente atualizado com sucesso")
+            time.sleep(2)
+            st.rerun()
