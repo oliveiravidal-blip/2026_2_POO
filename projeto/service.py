@@ -1,14 +1,19 @@
+from datetime import datetime
 from models.cliente import Cliente
 from models.clientedao import ClienteDAO
 from models.categoria import Categoria
 from models.categoriadao import CategoriaDAO
 from models.produto import Produto
 from models.produtodao import ProdutoDAO
+from models.venda import Venda
+from models.vendadao import VendaDAO
+from models.vendaitem import VendaItem
+from models.vendaitemdao import VendaItemDAO
 
 class Service:
     @staticmethod
-    def cliente_inserir(nome, email, fone):
-        c = Cliente(0, nome, email, fone)
+    def cliente_inserir(nome, email, fone, senha):
+        c = Cliente(0, nome, email, fone, senha)
         ClienteDAO().inserir(c)
     @staticmethod
     def cliente_listar():
@@ -17,12 +22,23 @@ class Service:
     def cliente_listar_id(id):
         return ClienteDAO().listar_id(id)
     @staticmethod
-    def cliente_atualizar(id, nome, email, fone):
-        c = Cliente(id, nome, email, fone)
+    def cliente_atualizar(id, nome, email, fone, senha):
+        c = Cliente(id, nome, email, fone, senha)
         ClienteDAO().atualizar(c)        
     @staticmethod
     def cliente_excluir(id):
         ClienteDAO().excluir(id)
+    @staticmethod
+    def cliente_criar_admin():
+        for c in Service.cliente_listar():
+            if c.get_email() == "admin": return
+        Service.cliente_inserir("admin", "admin", "fone", "1234")
+    @staticmethod
+    def cliente_autenticar(email, senha):
+        for c in Service.cliente_listar():
+            if c.get_email() == email and c.get_senha() == senha:
+                return {"id": c.get_id(), "nome": c.get_nome()}
+        return None      
     @staticmethod
     def categoria_inserir(descricao):
         c = Categoria(0, descricao)
@@ -60,3 +76,62 @@ class Service:
     @staticmethod
     def produto_reajustar(percentual):
         ProdutoDAO().reajustar(percentual)
+    @staticmethod
+    def carrinho_inserir(id_cliente, id_produto, qtd):
+        venda_aberta = None
+        for v in VendaDAO().listar():
+            if v.get_id_cliente() == id_cliente and v.get_carrinho():
+                venda_aberta = v
+                break
+
+        if venda_aberta is None:
+            venda_aberta = Venda(0, datetime.now(), True, 0.0, id_cliente)
+            VendaDAO().inserir(venda_aberta)
+        prod = ProdutoDAO().listar_id(id_produto)
+        if prod is None:
+            raise ValueError("Produto não encontrado.")
+
+        item = VendaItem(0, qtd, prod.get_preco(), venda_aberta.get_id(), id_produto)
+        VendaItemDAO().inserir(item)
+
+        novo_total = venda_aberta.get_total() + (qtd * prod.get_preco())
+        venda_aberta.set_total(novo_total)
+        VendaDAO().atualizar(venda_aberta)
+    @staticmethod
+    def carrinho_listar(id_cliente):
+        venda_aberta = None
+        for v in VendaDAO().listar():
+            if v.get_id_cliente() == id_cliente and v.get_carrinho():
+                venda_aberta = v
+                break
+
+        if venda_aberta is None:
+            return None, []
+
+        itens = []
+        for item in VendaItemDAO().listar():
+            if item.get_id_venda() == venda_aberta.get_id():
+                itens.append(item)
+
+        return venda_aberta, itens
+    @staticmethod
+    def carrinho_comprar(id_cliente):
+        venda_aberta, _ = Service.carrinho_listar(id_cliente)
+        if venda_aberta is not None:
+            venda_aberta.set_carrinho(False)
+            venda_aberta.set_data(datetime.now())
+            VendaDAO().atualizar(venda_aberta)
+    @staticmethod
+    def cliente_vendas(id_cliente):
+        vendas = []
+        for v in VendaDAO().listar():
+            if v.get_id_cliente() == id_cliente and not v.get_carrinho():
+                vendas.append(v)
+        return vendas
+    @staticmethod
+    def venda_listar():
+        vendas = []
+        for v in VendaDAO().listar():
+            if not v.get_carrinho():
+                vendas.append(v)
+        return vendas
