@@ -13,6 +13,7 @@ class ManterCategoriaUI:
         with tab3: ManterCategoriaUI.atualizar()
         with tab4: ManterCategoriaUI.excluir()
 
+    @staticmethod
     def listar():
         categorias = Service.categoria_listar()
         if len(categorias) == 0:
@@ -24,14 +25,18 @@ class ManterCategoriaUI:
             df = pd.DataFrame(list_dic)
             st.dataframe(df)
 
+    @staticmethod
     def inserir():
         descricao = st.text_input("Informe a descrição da categoria")
         if st.button("Inserir"):
-            Service.categoria_inserir(descricao)
-            st.success("Categoria inserida com sucesso!")
-            time.sleep(2)
-            st.rerun()
-
+            try:
+                Service.categoria_inserir(descricao)
+                st.success("Categoria inserida com sucesso!")
+                time.sleep(1.5)
+                st.rerun()
+            except ValueError:
+                st.error(str("Erro nessa operação"))
+    @staticmethod
     def atualizar():
         categorias = Service.categoria_listar()
         if len(categorias) == 0:
@@ -40,12 +45,15 @@ class ManterCategoriaUI:
             op = st.selectbox("Atualização de categorias", categorias)
             descricao = st.text_input("Nova descrição", op.get_descricao())
             if st.button("Atualizar"):
-                id = op.get_id()
-                Service.categoria_atualizar(id, descricao)
-                st.success("Categoria atualizada com sucesso!")
-                time.sleep(2)
-                st.rerun()
-
+                try:
+                    id = op.get_id()
+                    Service.categoria_atualizar(id, descricao)
+                    st.success("Categoria atualizada com sucesso!")
+                    time.sleep(2)
+                    st.rerun()
+                except ValueError:
+                    st.error(str("Erro nessa operação"))
+    @staticmethod
     def excluir():
         categorias = Service.categoria_listar()
         if len(categorias) == 0:
@@ -53,8 +61,11 @@ class ManterCategoriaUI:
         else:
             op = st.selectbox("Exclusão de categorias", categorias)
             if st.button("Excluir"):
-                id = op.get_id()
-                Service.categoria_excluir(id)
-                st.success("Categoria excluída com sucesso!")
-                time.sleep(2)
-                st.rerun()
+                try:
+                    id = op.get_id()
+                    Service.categoria_excluir(id)
+                    st.success("Categoria excluída com sucesso!")
+                    time.sleep(2)
+                    st.rerun()
+                except ValueError:
+                    st.error(str("Erro nessa operação"))

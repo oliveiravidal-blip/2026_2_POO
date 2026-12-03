@@ -15,12 +15,16 @@ class Cliente:
         return self.id
     
     def set_nome(self, nome):
-        self.nome =nome
+        if not nome or nome.strip() == "":
+             raise ValueError("Nome não pode ser vazio.")
+        self.__nome = nome
     def get_nome(self):
         return self.nome
     
     def set_email(self, email):
-        self.email =email
+        if not email or email.strip() == "":
+            raise ValueError("E-mail não pode ser vazio.")
+        self.__email = email
     def get_email(self):
         return self.email
 
@@ -29,8 +33,11 @@ class Cliente:
     def get_fone(self):
         return self.fone
     
+    
     def set_senha(self, senha):
-        self.senha = senha
+        if not senha or senha.strip() == "":
+            raise ValueError("Senha não pode ser vazia.")
+        self.__senha = senha
     def get_senha(self):
         return self.senha
 

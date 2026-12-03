@@ -35,11 +35,14 @@ class ManterProdutoUI:
             op_categoria = st.selectbox("Selecione a categoria", categorias)
 
             if st.button("Inserir"):
-                id_categoria = op_categoria.get_id()
-                Service.produto_inserir(descricao, preco, estoque, id_categoria)
-                st.success("Produto inserido com sucesso!")
-                time.sleep(2)
-                st.rerun()
+                try:
+                    id_categoria = op_categoria.get_id()
+                    Service.produto_inserir(descricao, preco, estoque, id_categoria)
+                    st.success("Produto inserido com sucesso!")
+                    time.sleep(2)
+                    st.rerun()
+                except ValueError:
+                    st.error(str("Erro nessa operação"))
 
     def atualizar():
         produtos = Service.produto_listar()
@@ -65,12 +68,15 @@ class ManterProdutoUI:
             op_categoria = st.selectbox("Nova categoria", categorias, index=idx_cat)
 
             if st.button("Atualizar"):
-                id = op_produto.get_id()
-                id_categoria = op_categoria.get_id()
-                Service.produto_atualizar(id, descricao, preco, estoque, id_categoria)
-                st.success("Produto atualizado com sucesso!")
-                time.sleep(2)
-                st.rerun()
+                try:
+                    id = op_produto.get_id()
+                    id_categoria = op_categoria.get_id()
+                    Service.produto_atualizar(id, descricao, preco, estoque, id_categoria)
+                    st.success("Produto atualizado com sucesso!")
+                    time.sleep(2)
+                    st.rerun()
+                except ValueError:
+                    st.error(str("Erro nessa operação"))
 
     def excluir():
         produtos = Service.produto_listar()
@@ -79,8 +85,11 @@ class ManterProdutoUI:
         else:
             op = st.selectbox("Selecione o produto para exclusão", produtos)
             if st.button("Excluir"):
-                id = op.get_id()
-                Service.produto_excluir(id)
-                st.success("Produto excluído com sucesso!")
-                time.sleep(2)
-                st.rerun()
+                try:
+                    id = op.get_id()
+                    Service.produto_excluir(id)
+                    st.success("Produto excluído com sucesso!")
+                    time.sleep(2)
+                    st.rerun()
+                except ValueError:
+                    st.error(str("Erro nessa operação"))

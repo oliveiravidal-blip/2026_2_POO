@@ -16,7 +16,10 @@ class ReajustarProdutoUI:
             percentual = st.number_input("Informe o percentual de reajuste (%)", value=0.0, step=1.0)
             
             if st.button("Reajustar"):
-                Service.produto_reajustar(percentual)
-                st.success(f"Preços reajustados em {percentual}% com sucesso!")
-                time.sleep(2)
-                st.rerun()
+                try:
+                    Service.produto_reajustar(percentual)
+                    st.success(f"Preços reajustados em {percentual}% com sucesso!")
+                    time.sleep(2)
+                    st.rerun()
+                except ValueError:
+                    st.error("Erro nessa operação")

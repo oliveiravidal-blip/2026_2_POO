@@ -13,20 +13,29 @@ from models.vendaitemdao import VendaItemDAO
 class Service:
     @staticmethod
     def cliente_inserir(nome, email, fone, senha):
+        for c in Service.cliente_listar():
+            if c.get_email() == email:
+                raise ValueError("Já existe um cliente cadastrado com este e-mail.")
         c = Cliente(0, nome, email, fone, senha)
         ClienteDAO().inserir(c)
+    @staticmethod
+    def cliente_atualizar(id, nome, email, fone, senha):
+        for c in Service.cliente_listar():
+            if c.get_email() == email and c.get_id() != id:
+                raise ValueError("Já existe outro cliente usando este e-mail.")
+        c = Cliente(id, nome, email, fone, senha)
+        ClienteDAO().atualizar(c)
     @staticmethod
     def cliente_listar():
         return ClienteDAO().listar()
     @staticmethod
     def cliente_listar_id(id):
-        return ClienteDAO().listar_id(id)
-    @staticmethod
-    def cliente_atualizar(id, nome, email, fone, senha):
-        c = Cliente(id, nome, email, fone, senha)
-        ClienteDAO().atualizar(c)        
+        return ClienteDAO().listar_id(id)        
     @staticmethod
     def cliente_excluir(id):
+        for v in VendaDAO().listar():
+            if v.get_id_cliente() == id:
+                raise ValueError("Não é possível excluir cliente com compras ou carrinho vinculados.")
         ClienteDAO().excluir(id)
     @staticmethod
     def cliente_criar_admin():
@@ -41,6 +50,9 @@ class Service:
         return None      
     @staticmethod
     def categoria_inserir(descricao):
+        for cat in Service.categoria_listar():
+            if cat.get_descricao().lower() == descricao.lower():
+                raise ValueError("Já existe uma categoria com esta descrição.")
         c = Categoria(0, descricao)
         CategoriaDAO().inserir(c)
     @staticmethod
@@ -55,9 +67,15 @@ class Service:
         CategoriaDAO().atualizar(c)
     @staticmethod
     def categoria_excluir(id):
+        for p in Service.produto_listar():
+            if p.get_id_categoria() == id:
+                raise ValueError("Não é possível excluir categoria que possui produtos vinculados.")
         CategoriaDAO().excluir(id)  
     @staticmethod
     def produto_inserir(descricao, preco, estoque, id_categoria):
+        for p in Service.produto_listar():
+            if p.get_descricao().lower() == descricao.lower():
+                raise ValueError("Já existe um produto cadastrado com esta descrição.")
         p = Produto(0, descricao, preco, estoque, id_categoria)
         ProdutoDAO().inserir(p)
     @staticmethod
@@ -72,9 +90,14 @@ class Service:
         ProdutoDAO().atualizar(p)
     @staticmethod
     def produto_excluir(id):
+        for item in VendaItemDAO().listar():
+            if item.get_id_produto() == id:
+                raise ValueError("Não é possível excluir produto que está presente em carrinhos ou vendas.")
         ProdutoDAO().excluir(id)
     @staticmethod
     def produto_reajustar(percentual):
+        if percentual == 0:
+            raise ValueError("O percentual de reajuste deve ser diferente de zero.")
         ProdutoDAO().reajustar(percentual)
     @staticmethod
     def carrinho_inserir(id_cliente, id_produto, qtd):

@@ -10,8 +10,8 @@ class Categoria:
         return self.__id
     
     def set_descricao(self, descricao):
-        if descricao == "":
-            raise ValueError("Descrição não pode ser vazia")
+        if not descricao or descricao.strip() == "":
+            raise ValueError("Descrição da categoria não pode ser vazia.")
         self.__descricao = descricao
 
     def get_descricao(self):

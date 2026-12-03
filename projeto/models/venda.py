@@ -14,6 +14,8 @@ class Venda:
         return self.__id
 
     def set_data(self, data):
+        if isinstance(data, datetime) and data > datetime.now():
+            raise ValueError("A data da venda não pode ser no futuro.")
         self.__data = data
     def get_data(self):
         return self.__data
