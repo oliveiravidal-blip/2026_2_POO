@@ -13,8 +13,8 @@ class Produto:
         return self.__id
     
     def set_descricao(self, descricao):
-        if descricao == "":
-            raise ValueError("Descrição não pode ser vazia")
+        if not descricao or descricao.strip() == "":
+            raise ValueError("Descrição da categoria não pode ser vazia.")
         self.__descricao = descricao
 
     def get_descricao(self):
@@ -22,16 +22,16 @@ class Produto:
     
     def set_estoque(self, estoque):
         if estoque < 0:
-            raise ValueError("O estoque do produto não pode ser negaivo.")
-        self.__estoque = estoque
+            raise ValueError("O estoque do produto não pode ser negativo.")
+        self.__estoque = int(estoque)
         
     def get_estoque(self):
         return self.__estoque
 
     def set_preco(self, preco):
-        if preco <= 0:
-            raise ValueError("Valor não pode ser de R$00,00")
-        self.__preco = preco
+        if preco < 0:
+            raise ValueError("O preço do produto não pode ser negativo.")
+        self.__preco = float(preco)
         
     def get_preco(self):
         return self.__preco
