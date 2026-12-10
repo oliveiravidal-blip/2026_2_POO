@@ -10,6 +10,8 @@ from templates.manterprodutoui import ManterProdutoUI
 from templates.reajustarprodutoui import ReajustarProdutoUI
 from templates.carrinhoui import CarrinhoUI
 from templates.pedidosui import MeusPedidosUI
+from templates.manterentregadorui import ManterEntregadorUI
+
 
 class IndexUI:
     @staticmethod

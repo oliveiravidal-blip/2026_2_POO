@@ -22,24 +22,26 @@ class MeusPedidosUI:
                 data_val = v.get_data()
                 d_str = data_val.strftime("%d/%m/%Y %H:%M") if hasattr(data_val, 'strftime') else str(data_val)
                 
-                with st.expander(f"Pedido #{v.get_id()} | Data: {d_str} | Total: R$ {v.get_total():.2f}"):
+                with st.expander(f" Pedido #{v.get_id()} | Data: {d_str} | Total: R$ {v.get_total():.2f}"):
                     itens_venda = [item for item in VendaItemDAO().listar() if item.get_id_venda() == v.get_id()]
                     
-                    tabela_detalhes = []
-                    for item in itens_venda:
-                        prod = Service.produto_listar_id(item.get_id_produto())
-                        descricao = prod.get_descricao() if prod else f"Produto #{item.get_id_produto()}"
-                        subtotal = item.get_qtd() * item.get_preco()
-                        
-                        tabela_detalhes.append({
-                            "Produto": descricao,
-                            "Quantidade": item.get_qtd(),
-                            "Preço Unitário (R$)": f"{item.get_preco():.2f}",
-                            "Subtotal (R$)": f"{subtotal:.2f}"
-                        })
-                    
-                    if tabela_detalhes:
-                        df = pd.DataFrame(tabela_detalhes)
-                        st.dataframe(df, use_container_width=True)
-                    else:
+                    if not itens_venda:
                         st.write("Nenhum detalhe encontrado para este pedido.")
+                    else:
+                        st.write("### Itens do Pedido:")
+                        for item in itens_venda:
+                            prod = Service.produto_listar_id(item.get_id_produto())
+                            descricao = prod.get_descricao() if prod else f"Produto #{item.get_id_produto()}"
+                            imagem_url = prod.get_imagem() if (prod and hasattr(prod, "get_imagem")) else ""
+                            subtotal = item.get_qtd() * item.get_preco()
+                            
+                            col1, col2 = st.columns([1, 4])
+                            with col1:
+                                if imagem_url:
+                                    st.image(imagem_url, width=80)
+                                else:
+                                    st.write("*Sem imagem*")
+                            with col2:
+                                st.write(f"**{descricao}**")
+                                st.write(f"Qtd: {item.get_qtd()} | Preço un.: R$ {item.get_preco():.2f} | Subtotal: R$ {subtotal:.2f}")
+                            st.divider()
