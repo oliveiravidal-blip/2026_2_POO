@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "nome": "silas",
+    "email": "ent2@email.com",
+    "fone": "09090909",
+    "senha": "1234",
+    "veiculo": "Moto"
+  },
+  {
+    "id": 2,
+    "nome": "bento",
+    "email": "ent3@email.com",
+    "fone": "09090909",
+    "senha": "1234",
+    "veiculo": "Moto"
+  },
+  {
+    "id": 3,
+    "nome": "Carlos",
+    "email": "carlos@entrega.com",
+    "fone": "090909090",
+    "senha": "1234",
+    "veiculo": "Moto"
+  }
+]

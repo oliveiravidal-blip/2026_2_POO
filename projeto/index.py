@@ -10,6 +10,7 @@ from templates.manterprodutoui import ManterProdutoUI
 from templates.reajustarprodutoui import ReajustarProdutoUI
 from templates.manterentregadorui import ManterEntregadorUI 
 from templates.distribuirentregaui import DistribuirEntregaUI 
+from templates.perfilentregadorui import PerfilEntregadorUI
 
 from templates.carrinhoui import CarrinhoUI
 from templates.pedidosui import MeusPedidosUI
@@ -90,11 +91,14 @@ class IndexUI:
         
         op = st.sidebar.selectbox("Menu Entregador", [
             "Minhas Entregas",
+            "Meu Perfil", 
             "Sair"
         ])
         
         if op == "Minhas Entregas":
             MinhasEntregasUI.main()
+        elif op == "Meu Perfil":
+            PerfilEntregadorUI.main()
         elif op == "Sair":
             IndexUI.logout()
 

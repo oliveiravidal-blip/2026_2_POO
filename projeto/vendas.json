@@ -4,6 +4,19 @@
     "data": "2026-12-09T23:41:48.828610",
     "carrinho": false,
     "total": 18.61818618,
-    "id_cliente": 1
+    "id_cliente": 1,
+    "id_entregador": 3,
+    "status_entrega": "Entregue",
+    "nota_avaliacao": 0
+  },
+  {
+    "id": 2,
+    "data": "2026-12-10T14:59:17.824977",
+    "carrinho": true,
+    "total": 0.0,
+    "id_cliente": 1,
+    "id_entregador": null,
+    "status_entrega": "Realizado",
+    "nota_avaliacao": 0
   }
 ]
