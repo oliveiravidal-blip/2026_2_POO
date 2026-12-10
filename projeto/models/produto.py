@@ -7,7 +7,6 @@ class Produto:
         self.set_id_categoria(id_categoria)
         self.set_imagem(imagem)
 
-        
     def set_id(self, id):
         self.__id = id
         
@@ -16,7 +15,7 @@ class Produto:
     
     def set_descricao(self, descricao):
         if not descricao or descricao.strip() == "":
-            raise ValueError("Descrição da categoria não pode ser vazia.")
+            raise ValueError("Descrição do produto não pode ser vazia.")
         self.__descricao = descricao
 
     def get_descricao(self):
@@ -58,12 +57,20 @@ class Produto:
             "descricao": self.__descricao,
             "preco": self.__preco,
             "estoque": self.__estoque,
-            "id_categoria": self.__id_categoria
+            "id_categoria": self.__id_categoria,
+            "imagem": self.__imagem
         }
     
     @staticmethod
     def from_json(dic):
-        return Produto(dic["id"], dic["descricao"], dic["preco"], dic["estoque"], dic["id_categoria"])
+        return Produto(
+            dic["id"], 
+            dic["descricao"], 
+            dic["preco"], 
+            dic["estoque"], 
+            dic["id_categoria"],
+            dic.get("imagem", "")
+        )
     
     def __str__(self):
         return f"{self.__id} - {self.__descricao} - {self.__id_categoria} - {self.__preco} - {self.__estoque}"

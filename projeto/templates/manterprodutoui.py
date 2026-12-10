@@ -34,7 +34,7 @@ class ManterProdutoUI:
                 preco = st.number_input("Informe o preço (R$)", min_value=0.01, step=0.50, format="%.2f")
                 estoque = st.number_input("Informe a quantidade em estoque", min_value=0, step=1)
                 op_categoria = st.selectbox("Selecione a categoria", categorias)
-                imagem = st.text_input("Caminho da imagem", value="img/img.png")
+                imagem = st.text_input("Caminho da imagem", value="projeto/img/img.png")
                 if st.button("Inserir"):
                     try:
                         id_cat = op_categoria.get_id()

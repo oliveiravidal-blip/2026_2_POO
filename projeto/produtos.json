@@ -11,13 +11,7 @@
     "descricao": " A\u00e7\u00e3o bactericida: auxilia na desinfec\u00e7\u00e3o de superf\u00edcies lav\u00e1veis, seguindo as orienta\u00e7\u00f5es de dilui\u00e7\u00e3o e tempo de contato do r\u00f3tulo Combate aos odores: ajuda a eliminar odores desagrad\u00e1veis durante os cuidados de limpeza da casa Pisos e azulejos: indicada para a limpeza de superf\u00edcies lav\u00e1veis e n\u00e3o porosas, como as encontradas em banheiros e \u00e1reas de servi\u00e7o ",
     "preco": 6.79,
     "estoque": 200,
-    "id_categoria": 2
-  },
-  {
-    "id": 4,
-    "descricao": "Sobre este item DESIGN UNIBODY. CAPACIDADES EXCECIONAIS. \u2014 Num design unibody forjado em alum\u00ednio, est\u00e1 o melhor iPhone de sempre. CERAMIC SHIELD ULTRARRESISTENTE, \u00c0 FRENTE E ATR\u00c1S \u2014 O Ceramic Shield protege a parte de tr\u00e1s do iPhone 17 Pro, tornando\u2011o quatro vezes mais resistente ao choque. E o novo Ceramic Shield 2 \u00e0 frente d\u00e1\u2011lhe o triplo da resist\u00eancia a riscos. O MELHOR SISTEMA DE C\u00c2MARAS PRO \u2014 C\u00e2maras traseiras de 48 MP e zoom \u00f3tico a 8x, o mais potente de sempre num iPhone. \u0260como ter oito objetivas profissionais \u00e0 sua disposi\u00e7\u00e3o. C\u00c2MARA FRONTAL 18MP CENTER STAGE \u2014 Enquadramento flex\u00edvel. Selfies de grupo mais inteligentes. Captura dupla de v\u00eddeo para grava\u00e7\u00e3o simult\u00e2nea nas c\u00e2maras frontal e traseira. E n\u00e3o s\u00f3. A19 PRO. ARREFECIDO POR EVAPORA\u00c7\u00c3O. SUPERR\u00c1PIDO. \u2014 O A19 Pro \u00e9 o processador mais poderoso de sempre num iPhone, com um desempenho consistente at\u00e9 40% superior. AUTONOMIA REVOLUCION\u00c1RIA \u2014 O design unibody aumenta significativamente a capacidade da bateria, permitindo ver at\u00e9 31 horas de v\u00eddeo. Carregue at\u00e9 50% em 20 minutos. iOS 26. NOVO LOOK. CARREGADO DE MAGIA. \u2014 Novo design com Liquid Glass. Fascinante e t\u00e3o familiar. Com um Ecr\u00e3 bloqueado mais vibrante, fundos personaliz\u00e1veis e sondagens na app Mensagens, Filtro de chamadas e muito mais.",
-    "preco": 9.001,
-    "estoque": 1000,
-    "id_categoria": 1
+    "id_categoria": 2,
+    "imagem": "https://m.media-amazon.com/images/I/71aGNNixM-L._AC_SL1500_.jpg"
   }
 ]
