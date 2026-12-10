@@ -23,6 +23,7 @@ class ManterProdutoUI:
                 list_dic.append(obj.to_json())
             df = pd.DataFrame(list_dic)
             st.dataframe(df)
+        
 
     def inserir():
         categorias = Service.categoria_listar()

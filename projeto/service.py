@@ -9,6 +9,8 @@ from models.venda import Venda
 from models.vendadao import VendaDAO
 from models.vendaitem import VendaItem
 from models.vendaitemdao import VendaItemDAO
+from models.entregador import Entregador
+from models.entregadordao import EntregadorDAO
 
 class Service:
     @staticmethod
@@ -158,3 +160,44 @@ class Service:
             if not v.get_carrinho():
                 vendas.append(v)
         return vendas
+    
+    @staticmethod
+    def entregador_inserir(nome, email, fone, senha, veiculo):
+        for e in EntregadorDAO().listar():
+            if e.get_email() == email: raise ValueError("E-mail de entregador já cadastrado")
+        e = Entregador(0, nome, email, fone, senha, veiculo)
+        EntregadorDAO().inserir(e)
+
+    @staticmethod
+    def entregador_autenticar(email, senha):
+        for e in EntregadorDAO().listar():
+            if e.get_email() == email and e.get_senha() == senha:
+                return {"id": e.get_id(), "nome": e.get_nome(), "perfil": "entregador"}
+        return None
+
+    @staticmethod
+    def venda_distribuir_entrega(id_venda, id_entregador):
+        venda = VendaDAO().listar_id(id_venda)
+        if venda is None: raise ValueError("Venda não encontrada")
+        venda.set_id_entregador(id_entregador)
+        venda.set_status_entrega("Enviado")
+        VendaDAO().atualizar(venda)
+
+    @staticmethod
+    def entregador_minhas_entregas(id_entregador):
+        return [v for v in VendaDAO().listar() if v.get_id_entregador() == id_entregador and not v.get_carrinho()]
+
+    @staticmethod
+    def venda_confirmar_entrega(id_venda):
+        venda = VendaDAO().listar_id(id_venda)
+        if venda is None: raise ValueError("Pedido não encontrado")
+        venda.set_status_entrega("Entregue")
+        VendaDAO().atualizar(venda)
+
+    @staticmethod
+    def cliente_avaliar_pedido(id_venda, nota):
+        v = VendaDAO().listar_id(id_venda)
+        if v is None: raise ValueError("Pedido não encontrado")
+        if v.get_status_entrega() != "Entregue": raise ValueError("Só é possível avaliar pedidos já entregues")
+        v.set_nota_avaliacao(nota)
+        VendaDAO().atualizar(v)

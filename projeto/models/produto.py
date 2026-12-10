@@ -1,10 +1,12 @@
 class Produto:
-    def __init__(self, id, descricao, preco, estoque, id_categoria):
+    def __init__(self, id, descricao, preco, estoque, id_categoria, imagem=""):
         self.set_id(id)
         self.set_descricao(descricao)
         self.set_preco(preco)
         self.set_estoque(estoque)
         self.set_id_categoria(id_categoria)
+        self.set_imagem(imagem)
+
         
     def set_id(self, id):
         self.__id = id
@@ -43,6 +45,12 @@ class Produto:
         
     def get_id_categoria(self):
         return self.__id_categoria
+    
+    def set_imagem(self, imagem):
+        self.__imagem = imagem if imagem else "https://via.placeholder.com/150"
+
+    def get_imagem(self):
+        return self.__imagem
     
     def to_json(self):
         return {
