@@ -8,9 +8,13 @@ from templates.manterclienteui import ManterClienteUI
 from templates.mantercategoriaui import ManterCategoriaUI
 from templates.manterprodutoui import ManterProdutoUI
 from templates.reajustarprodutoui import ReajustarProdutoUI
+from templates.manterentregadorui import ManterEntregadorUI 
+from templates.distribuirentregaui import DistribuirEntregaUI 
+
 from templates.carrinhoui import CarrinhoUI
 from templates.pedidosui import MeusPedidosUI
-from templates.manterentregadorui import ManterEntregadorUI
+
+from templates.entregasui import MinhasEntregasUI 
 
 
 class IndexUI:
@@ -21,11 +25,14 @@ class IndexUI:
 
     @staticmethod
     def sidebar():
-        if "cliente_id" not in st.session_state or st.session_state["cliente_id"] is None:
+        if ("cliente_id" not in st.session_state or st.session_state["cliente_id"] is None) and \
+           ("entregador_id" not in st.session_state or st.session_state["entregador_id"] is None):
             IndexUI.menu_visitante()
         else:
             if st.session_state.get("cliente_email") == "admin":
                 IndexUI.menu_admin()
+            elif "entregador_id" in st.session_state and st.session_state["entregador_id"] is not None:
+                IndexUI.menu_entregador()
             else:
                 IndexUI.menu_cliente()
 
@@ -44,21 +51,27 @@ class IndexUI:
         st.sidebar.write(f"Logado como: **Admin**")
         op = st.sidebar.selectbox("Menu Admin", [
             "Manter Clientes",
+            "Manter Entregadores",  
             "Manter Categorias",
             "Manter Produtos",
             "Reajustar Preços",
+            "Distribuir Entregas", 
             "Listar Vendas",
             "Sair"
         ])
         
         if op == "Manter Clientes":
             ManterClienteUI.main()
+        elif op == "Manter Entregadores":
+            ManterEntregadorUI.main()
         elif op == "Manter Categorias":
             ManterCategoriaUI.main()
         elif op == "Manter Produtos":
             ManterProdutoUI.main()
         elif op == "Reajustar Preços":
             ReajustarProdutoUI.main()
+        elif op == "Distribuir Entregas":
+            DistribuirEntregaUI.main()
         elif op == "Listar Vendas":
             st.header("Vendas Realizadas")
             vendas = Service.venda_listar()
@@ -67,6 +80,21 @@ class IndexUI:
             else:
                 for v in vendas:
                     st.write(v)
+        elif op == "Sair":
+            IndexUI.logout()
+
+    @staticmethod
+    def menu_entregador():
+        nome = st.session_state.get("entregador_nome", "Entregador")
+        st.sidebar.write(f"Logado como: **{nome}**")
+        
+        op = st.sidebar.selectbox("Menu Entregador", [
+            "Minhas Entregas",
+            "Sair"
+        ])
+        
+        if op == "Minhas Entregas":
+            MinhasEntregasUI.main()
         elif op == "Sair":
             IndexUI.logout()
 
@@ -99,7 +127,9 @@ class IndexUI:
 
     @staticmethod
     def logout():
-        for key in ["cliente_id", "cliente_nome", "cliente_email"]:
+        keys = ["cliente_id", "cliente_nome", "cliente_email", 
+                "entregador_id", "entregador_nome", "entregador_email"]
+        for key in keys:
             if key in st.session_state:
                 del st.session_state[key]
         st.rerun()
