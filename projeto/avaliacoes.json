@@ -7,5 +7,14 @@
     "nota": 4,
     "comentario": "entrega r\u00e1pida",
     "data": "2026-12-10T19:26:48.721363"
+  },
+  {
+    "id": 2,
+    "id_venda": 3,
+    "id_cliente": 7,
+    "id_entregador": 1,
+    "nota": 5,
+    "comentario": "entrega r\u00e1pida",
+    "data": "2026-12-10T22:47:46.864841"
   }
 ]

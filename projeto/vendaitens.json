@@ -5,5 +5,19 @@
     "preco": 9.30909309,
     "id_venda": 1,
     "id_produto": 1
+  },
+  {
+    "id": 2,
+    "qtd": 2,
+    "preco": 6.79,
+    "id_venda": 3,
+    "id_produto": 3
+  },
+  {
+    "id": 3,
+    "qtd": 1,
+    "preco": 6.79,
+    "id_venda": 5,
+    "id_produto": 3
   }
 ]

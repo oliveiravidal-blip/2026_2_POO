@@ -3,39 +3,32 @@ from service import Service
 
 from templates.loginui import LoginUI
 from templates.abrircontaui import AbrirContaUI
-
 from templates.manterclienteui import ManterClienteUI
+from templates.manterentregadorui import ManterEntregadorUI
 from templates.mantercategoriaui import ManterCategoriaUI
 from templates.manterprodutoui import ManterProdutoUI
 from templates.reajustarprodutoui import ReajustarProdutoUI
-from templates.manterentregadorui import ManterEntregadorUI 
-from templates.distribuirentregaui import DistribuirEntregaUI 
-from templates.perfilentregadorui import PerfilEntregadorUI
-
+from templates.distribuirentregaui import DistribuirEntregaUI
 from templates.carrinhoui import CarrinhoUI
 from templates.pedidosui import MeusPedidosUI
-
 from templates.entregasui import MinhasEntregasUI 
-
+from templates.perfilentregadorui import PerfilEntregadorUI
+from templates.perfilclienteui import PerfilClienteUI
 
 class IndexUI:
     @staticmethod
-    def main():
-        Service.cliente_criar_admin()
-        IndexUI.sidebar()
-
-    @staticmethod
     def sidebar():
-        if ("cliente_id" not in st.session_state or st.session_state["cliente_id"] is None) and \
-           ("entregador_id" not in st.session_state or st.session_state["entregador_id"] is None):
+        st.sidebar.title("Navegação")
+        perfil = st.session_state.get("perfil", "Visitante")
+        
+        if perfil == "Visitante":
             IndexUI.menu_visitante()
-        else:
-            if st.session_state.get("cliente_email") == "admin":
-                IndexUI.menu_admin()
-            elif "entregador_id" in st.session_state and st.session_state["entregador_id"] is not None:
-                IndexUI.menu_entregador()
-            else:
-                IndexUI.menu_cliente()
+        elif perfil == "Admin":
+            IndexUI.menu_admin()
+        elif perfil == "Cliente":
+            IndexUI.menu_cliente()
+        elif perfil == "Entregador":
+            IndexUI.menu_entregador()
 
     @staticmethod
     def menu_visitante():
@@ -111,6 +104,7 @@ class IndexUI:
             "Listar Produtos",
             "Ver Carrinho",
             "Minhas Compras",
+            "Meu Perfil",
             "Sair"
         ])
         
@@ -126,17 +120,23 @@ class IndexUI:
             CarrinhoUI.main()
         elif op == "Minhas Compras":
             MeusPedidosUI.main()
+        elif op == "Meu Perfil":
+            PerfilClienteUI.main()
         elif op == "Sair":
             IndexUI.logout()
 
     @staticmethod
     def logout():
-        keys = ["cliente_id", "cliente_nome", "cliente_email", 
+        keys = ["perfil", "cliente_id", "cliente_nome", "cliente_email", 
                 "entregador_id", "entregador_nome", "entregador_email"]
         for key in keys:
             if key in st.session_state:
                 del st.session_state[key]
         st.rerun()
+
+    @staticmethod
+    def main():
+        IndexUI.sidebar()
 
 if __name__ == "__main__":
     IndexUI.main()

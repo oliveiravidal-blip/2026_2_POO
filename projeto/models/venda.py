@@ -11,7 +11,6 @@ class Venda:
         self.set_status_entrega(status_entrega)
         self.set_nota_avaliacao(nota_avaliacao)
 
-    # --- Setters e Getters ---
     def set_id(self, id):
         self.__id = id
     def get_id(self):

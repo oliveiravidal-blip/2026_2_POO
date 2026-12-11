@@ -17,8 +17,8 @@ from models.avaliacaodao import AvaliacaoDAO
 
 class Service:
     # ==========================================
-    # 👤 CLIENTE
-    # ==========================================
+    # CLIENTE
+
     @staticmethod
     def cliente_inserir(nome, email, fone, senha):
         for c in Service.cliente_listar():
@@ -65,8 +65,8 @@ class Service:
         return None
 
     # ==========================================
-    # 🏷️ CATEGORIA
-    # ==========================================
+    # CATEGORIA
+
     @staticmethod
     def categoria_inserir(descricao):
         if not descricao.strip():
@@ -97,8 +97,8 @@ class Service:
         CategoriaDAO().excluir(id)
 
     # ==========================================
-    # 📦 PRODUTO
-    # ==========================================
+    # PRODUTO
+
     @staticmethod
     def produto_inserir(descricao, preco, estoque, id_categoria, imagem=""):
         if preco < 0:
@@ -140,11 +140,15 @@ class Service:
             ProdutoDAO().atualizar(p)
 
     # ==========================================
-    # 🛒 VENDA E CARRINHO
-    # ==========================================
+    # VENDA E CARRINHO
+
     @staticmethod
     def venda_listar():
         return VendaDAO().listar()
+    
+    @staticmethod
+    def carrinho_inserir(id_cliente, id_produto, qtd):
+        Service.venda_inserir_item(id_cliente, id_produto, qtd)
 
     @staticmethod
     def venda_carrinho_obter(id_cliente):
@@ -214,19 +218,25 @@ class Service:
         return carrinho, itens
 
     @staticmethod
+    def carrinho_comprar(id_cliente):
+        Service.venda_comprar(id_cliente)
+        
+    @staticmethod
     def cliente_vendas(id_cliente):
         return [v for v in VendaDAO().listar() if v.get_id_cliente() == id_cliente and not v.get_carrinho()]
 
     # ==========================================
-    # 🚚 ENTREGADOR E DISTRIBUIÇÃO DE ENTREGAS
-    # ==========================================
+    # ENTREGADOR E DISTRIBUIÇÃO DE ENTREGAS
+
     @staticmethod
     def entregador_inserir(nome, email, fone, senha, veiculo):
-        if not nome or not email or not senha:
+        if not nome.strip() or not email.strip() or not senha.strip() or not veiculo.strip():
             raise ValueError("Preencha todos os campos obrigatórios.")
+            
         for e in EntregadorDAO().listar():
             if e.get_email() == email:
-                raise ValueError("E-mail de entregador já cadastrado.")
+                raise ValueError("Já existe um entregador cadastrado com este e-mail.")
+                
         entregador = Entregador(0, nome, email, fone, senha, veiculo)
         EntregadorDAO().inserir(entregador)
 
@@ -289,8 +299,8 @@ class Service:
         VendaDAO().atualizar(venda)
 
     # ==========================================
-    # ⭐ AVALIAÇÃO DE ENTREGAS
-    # ==========================================
+    # AVALIAÇÃO DE ENTREGAS
+
     @staticmethod
     def avaliacao_inserir(id_venda, id_cliente, id_entregador, nota, comentario=""):
         venda = VendaDAO().listar_id(id_venda)

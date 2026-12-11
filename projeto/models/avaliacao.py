@@ -80,4 +80,4 @@ class Avaliacao:
         )
 
     def __str__(self):
-        return f"Avaliação #{self.__id} - Venda: #{self.__id_venda} | Nota: {'⭐' * self.__nota} ({self.__nota}/5)"
+        return f"Avaliação #{self.__id} - Venda: #{self.__id_venda} | Nota: {self.__nota} ({self.__nota}/5)"

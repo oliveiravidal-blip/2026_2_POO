@@ -7,13 +7,6 @@
     "senha": "1234"
   },
   {
-    "id": 2,
-    "nome": "Jon Bosak",
-    "email": "jonb@email.com",
-    "fone": "109093012",
-    "senha": "1234"
-  },
-  {
     "id": 5,
     "nome": "admin",
     "email": "admin",
@@ -21,10 +14,17 @@
     "senha": "1234"
   },
   {
-    "id": 6,
-    "nome": "jonas",
-    "email": "teste@email.com",
-    "fone": "090909090",
+    "id": 8,
+    "nome": "teste3000",
+    "email": "denovo@email.com",
+    "fone": "0909090",
+    "senha": "1234"
+  },
+  {
+    "id": 7,
+    "nome": "Oli",
+    "email": "oli@email.com",
+    "fone": "090909",
     "senha": "1234"
   }
 ]
